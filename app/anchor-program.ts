@@ -14,7 +14,7 @@ import {
   VersionedTransaction,
 } from "@solana/web3.js";
 import BN from "bn.js";
-import idl from "../target/idl/solawise.json";
+import idl from "../idl/solawise.json";
 
 const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
 const DEVNET_USDC_MINT = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU";

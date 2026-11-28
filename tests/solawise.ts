@@ -15,12 +15,11 @@ import {
   SystemProgram,
 } from "@solana/web3.js";
 import { assert } from "chai";
-import { Solawise } from "../target/types/solawise";
 
 describe("solawise", () => {
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
-  const program = anchor.workspace.solawise as Program<Solawise>;
+  const program = anchor.workspace.solawise as Program<any>;
   const connection = provider.connection;
   const payer = (provider.wallet as anchor.Wallet).payer;
   const sleep = (seconds: number) =>
