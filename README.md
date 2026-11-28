@@ -26,10 +26,6 @@ app's Anchor transactions; Pollar provides its separate payment flows.
 
 ## Screenshots
 
-GitHub READMEs do not support interactive JavaScript sliders, so the project
-screenshots are shown in a clickable gallery. Select an image to open its
-full-size version.
-
 <table>
   <tr>
     <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182638.png"><img src="screenshot/Screenshot%202026-11-28%20182638.png" width="300" alt="SolaWise landing page"></a><br><b>Landing page</b></td>
@@ -436,10 +432,10 @@ The Rust program in `programs/solawise/src/lib.rs` validates signers, account
 relationships, lifecycle state and SPL-token movements. Phantom is the signer;
 Supabase account links never replace on-chain authorization.
 
-### Solana SDK bonus evidence
+### Solana SDK integration
 
-The Solana integration is application logic, not only wallet connection or
-read-only RPC calls. Reviewers can trace the libraries through these paths:
+The app uses Solana SDKs to derive addresses, read program state, construct
+transactions, and submit wallet-approved instructions:
 
 | Library / SDK | Concrete use in SolaWise |
 | --- | --- |
@@ -449,12 +445,11 @@ read-only RPC calls. Reviewers can trace the libraries through these paths:
 | Anchor Rust + `anchor_spl` | [`programs/solawise/src/lib.rs`](./programs/solawise/src/lib.rs) implements goal, Ajo, event, ticket, resale, refund and settlement instructions. PDA signer seeds authorize vault transfers through SPL Token CPI. |
 | Solana local-validator tests | [`tests/solawise.ts`](./tests/solawise.ts) creates a local mint and funded test wallets, then verifies goal maturity, Ajo rotation/default handling, ticket resale caps/refunds, and post-event settlement. |
 
-This amounts to 17 custom Anchor instructions across three on-chain products,
-with account constraints and program-level checks exercised by integration
-tests. This is the strongest current evidence for the “consistent and
-considerable use of Solana libraries and SDKs” bonus: a reviewer can trace an
-action from the app's instruction builder through Phantom approval to the
-Anchor program and inspect the corresponding state change on devnet.
+The Anchor program implements 17 custom instructions across goals, Ajo
+circles, and event tickets. Integration tests exercise account constraints and
+program-level checks. Transactions flow from the app's instruction builder
+through Phantom approval to the Anchor program, where resulting state changes
+are recorded on devnet.
 
 ## Devnet deployment
 
