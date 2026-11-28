@@ -117,8 +117,8 @@ flowchart LR
     db[(Postgres<br/>linked_accounts + RLS)]
   end
   subgraph server[Next.js server routes]
-    assistant[/api/assistant]
-    voice[/api/voice]
+    assistant["/api/assistant"]
+    voice["/api/voice"]
   end
   groq[Groq]
   eleven[ElevenLabs]
@@ -191,7 +191,6 @@ sequenceDiagram
   User->>UI: Create goal, contribute, settle, or buy ticket
   UI->>Chain: Submit transaction signed in Phantom
   Chain-->>UI: Signature and updated program accounts
-  Note over DB,Chain: Supabase stores account links only; financial state remains on-chain.
 ```
 
 ### On-chain transaction lifecycle
