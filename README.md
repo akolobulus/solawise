@@ -11,7 +11,9 @@ app's Anchor transactions; Pollar provides its separate payment flows.
 
 - **Short description:** Naira-first wealth app on Solana: goal vaults, Ajo
   circles, yield previews and event tickets. No crypto jargon.
-- **Run locally:** `http://localhost:3000` (no public demo URL is configured)
+- **Live app:** [solawise-psi.vercel.app](https://solawise-psi.vercel.app/)
+- **Demo video:** [Watch on YouTube](https://youtu.be/Fgriko_wza0)
+- **Run locally:** `http://localhost:3000`
 - **Category:** DeFi
 - **Project title:** SolaWise: Your Wealth Platform on Solana
 - **Program network:** Solana devnet
