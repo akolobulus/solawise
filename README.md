@@ -24,6 +24,35 @@ app's Anchor transactions; Pollar provides its separate payment flows.
 - **Application framework:** Next.js 15 / React 19
 - **Demo network:** Solana devnet only
 
+## Screenshots
+
+GitHub READMEs do not support interactive JavaScript sliders, so the project
+screenshots are shown in a clickable gallery. Select an image to open its
+full-size version.
+
+<table>
+  <tr>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182638.png"><img src="screenshot/Screenshot%202026-11-28%20182638.png" width="300" alt="SolaWise landing page"></a><br><b>Landing page</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182655.png"><img src="screenshot/Screenshot%202026-11-28%20182655.png" width="300" alt="Savings problem overview"></a><br><b>Problem</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182710.png"><img src="screenshot/Screenshot%202026-11-28%20182710.png" width="300" alt="SolaWise savings solution"></a><br><b>Solution</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182746.png"><img src="screenshot/Screenshot%202026-11-28%20182746.png" width="300" alt="Solana devnet actions overview"></a><br><b>Devnet actions</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182807.png"><img src="screenshot/Screenshot%202026-11-28%20182807.png" width="300" alt="SolaWise events and tickets"></a><br><b>Events</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182818.png"><img src="screenshot/Screenshot%202026-11-28%20182818.png" width="300" alt="Dashboard with visible wallet balance"></a><br><b>Dashboard</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182841.png"><img src="screenshot/Screenshot%202026-11-28%20182841.png" width="300" alt="SolaWise investing page"></a><br><b>Invest</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182851.png"><img src="screenshot/Screenshot%202026-11-28%20182851.png" width="300" alt="Pollar payments and local services page"></a><br><b>Payments</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-28%20182722.png"><img src="screenshot/Screenshot%202026-11-28%20182722.png" width="300" alt="Pollar payments landing section"></a><br><b>Pollar overview</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-27%20212059.png"><img src="screenshot/Screenshot%202026-11-27%20212059.png" width="300" alt="Save page with quick savings templates"></a><br><b>Quick savings</b></td>
+    <td align="center"><a href="screenshot/Screenshot%202026-11-27%20212224.png"><img src="screenshot/Screenshot%202026-11-27%20212224.png" width="300" alt="Dashboard with wallet balance hidden"></a><br><b>Balance privacy</b></td>
+    <td></td>
+  </tr>
+</table>
+
 ## What SolaWise does
 
 ### SolaWise Goals
@@ -610,60 +639,4 @@ npm run build
 local validator; they do not use devnet funds. For a fresh checkout, build the
 program first. Keep the validator and test keypairs local.
 
-## Demo flow
 
-1. Sign up or sign in with SolaWise email/password or authenticate with a
-   Phantom-signed Solana login message (Supabase).
-2. Link Phantom to load and sign on-chain devnet actions. When using Phantom to
-   authenticate, that wallet is linked to the account automatically.
-3. Optionally link Pollar for provider-managed spending and balances.
-4. Open Stash and inspect the connected devnet wallet balances.
-5. Open Save and create or fund an on-chain goal.
-6. Create an Ajo, join members and settle a round.
-7. Open Events and create or browse an on-chain ticket event.
-8. Purchase, resell, cancel or settle a devnet ticket according to the
-   event lifecycle.
-9. Open Pay to use Pollar send/receive/balance/history or enabled ramp routes.
-10. Open Assistant for server-side AI guidance and approve any proposed app
-    navigation before it opens.
-
-## Submission track fit
-
-- **Best App Overall / unique Rust project:** custom Anchor PDA accounts,
-  devnet deployment, goal/Ajo/ticket escrow and a complete React wallet UX.
-- **Best DeFi App:** on-chain vaults, collateralized rotating savings and
-  escrowed ticket settlement.
-- **Best Agentic App:** server-side Groq Assistant with bounded chat history;
-  safe allowlisted actions require explicit in-app approval, and transactions
-  still require the existing review form and Phantom confirmation.
-- **Best Solana app using Supabase:** Supabase email/password and Solana-wallet
-  Auth, persisted provider links, and user-scoped Postgres RLS; financial
-  activity remains verifiable on Solana rather than being duplicated in a
-  database.
-- **Pollar Payments:** Pollar SDK authentication, account linking, wallet
-  provisioning, send/receive, balance, history and configured ramp flows.
-
-These are implementation choices and track-fit explanations, not a guarantee of
-eligibility or a prize outcome.
-
-## Integration readiness
-
-The configured Supabase project has the linked-account migration applied, and
-the Solana wallet authentication provider is enabled. A local or new
-deployment still needs its own Supabase URL and publishable key, redirect
-allowlist, email confirmation settings, and Pollar origin/provider setup. Do not
-treat a successful local compilation as proof that external authentication,
-Pollar payments, AI providers, or devnet transactions are configured end to
-end.
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| Auth dialog does not open or the shell shows a Pollar configuration notice | Set `NEXT_PUBLIC_POLLAR_PUBLISHABLE_KEY` in `.env.local` and restart Next.js. The current shell requires this key even when signing in with Supabase or Phantom. |
-| Email sign-up asks for a code or says to confirm email | In Supabase Auth > Providers > Email, disable **Confirm email**. Also check that an MFA policy is not requiring a challenge. |
-| Phantom sign-in is unavailable or rejects the domain | Install/enable the Phantom extension, enable Web3 Wallet > Solana in Supabase, and add the exact local/deployed URL to Supabase's redirect allowlist. Approve the wallet's sign-in message. |
-| Supabase link read/write fails | Confirm the `linked_accounts` migration is applied to this Supabase project, the URL and publishable key match that project, and the signed-in user session is active. RLS intentionally blocks access to another user's rows. |
-| Pollar `/applications/config` returns 403 | Add the exact origin, including scheme and port (for example `http://localhost:3000`), to the Pollar dashboard allowlist. The app cannot bypass Pollar's origin check. |
-| Anchor action says program or mint is unavailable | Confirm `idl/solawise.json` is present, verify the program is deployed to devnet, use the configured devnet mint, and check the wallet has devnet SOL for fees and the correct SPL token account. Regenerate the committed IDL after changing the Anchor program. |
-| Assistant or speech playback reports not configured | Set `GROQ_API_KEY` for text. Set both `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` for speech. Restart the server after changing environment variables. |
