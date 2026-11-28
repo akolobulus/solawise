@@ -26,6 +26,25 @@ app's Anchor transactions; Pollar provides its separate payment flows.
 - **Application framework:** Next.js 15 / React 19
 - **Demo network:** Solana devnet only
 
+## The problem
+
+Saving alone is hard, and group savings depend on one organiser staying honest.
+One missed payment or one dishonest holder of the pot can break the circle for
+everyone. People also need convenient ways to make payments, convert money,
+pay bills, and buy event tickets without juggling disconnected services.
+
+## Our solution
+
+SolaWise brings personal savings goals and community Ajo circles together on
+Solana. Program-controlled vaults keep goal deposits and circle funds
+verifiable on-chain; Ajo collateral and settlement rules help manage missed
+contributions. Event tickets use escrow-backed purchases, capped resales,
+cancellation refunds, and post-event settlement.
+
+For everyday spending, users can link Pollar for supported send/receive and
+configured ramp routes. Bill payments and NGN conversion are included as
+product previews, but are not connected to live providers yet.
+
 ## Screenshots
 
 <table>
