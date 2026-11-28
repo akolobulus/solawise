@@ -132,7 +132,7 @@ flowchart LR
   ui <-->|origin-checked postMessage| shell
   shell -->|sign in / restore session| auth
   auth -->|user session JWT| shell
-  shell -->|JWT-scoped reads and upserts; RLS checks auth.uid()| db
+  shell -->|JWT-scoped reads and upserts; RLS enforces per-user access| db
   shell <-->|explicit connect and payment actions| pollar
   shell -->|read accounts / submit signed tx| rpc
   shell <-->|message or transaction approval| phantom
